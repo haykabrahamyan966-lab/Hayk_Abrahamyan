@@ -74,7 +74,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Principles, Practices & Web Setup</div>
       <div class="card-desc">Git, VS Code, MkDocs Material, GitHub Pages, and documentation workflow.</div>
     </div>
-    <a href="../week01/" class="card-link">Open Week 01 →</a>
+    <a href="./week01/" class="card-link">Open Week 01 →</a>
   </div>
 
   <div class="card-item">
@@ -83,7 +83,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Computer-Aided Design (CAD)</div>
       <div class="card-desc">2D and 3D modeling, Fusion 360, raster graphics, and vector graphics.</div>
     </div>
-    <a href="../week02/" class="card-link">Open Week 02 →</a>
+    <a href="./week02/" class="card-link">Open Week 02 →</a>
   </div>
 
   <div class="card-item">
@@ -92,7 +92,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Computer-Controlled Cutting</div>
       <div class="card-desc">Parametric press-fit construction kits using laser and vinyl cutters.</div>
     </div>
-    <a href="../week03/" class="card-link">Open Week 03 →</a>
+    <a href="./week03/" class="card-link">Open Week 03 →</a>
   </div>
 
   <div class="card-item">
@@ -101,7 +101,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Electronics Production</div>
       <div class="card-desc">PCB milling, surface-mount soldering, and testing techniques.</div>
     </div>
-    <a href="../week04/" class="card-link">Open Week 04 →</a>
+    <a href="./week04/" class="card-link">Open Week 04 →</a>
   </div>
 
   <div class="card-item">
@@ -110,7 +110,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">3D Scanning & Printing</div>
       <div class="card-desc">Additive manufacturing, design rules, and 3D scanning.</div>
     </div>
-    <a href="../week05/" class="card-link">Open Week 05 →</a>
+    <a href="./week05/" class="card-link">Open Week 05 →</a>
   </div>
 
   <div class="card-item">
