@@ -119,7 +119,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Embedded Programming</div>
       <div class="card-desc">Microcontrollers, C/C++ firmware, and hardware programming.</div>
     </div>
-    <a href="../week06/" class="card-link">Open Week 06 →</a>
+    <a href="./week06/" class="card-link">Open Week 06 →</a>
   </div>
 
   <div class="card-item">
@@ -128,7 +128,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Computer-Controlled Machining</div>
       <div class="card-desc">CNC machining, toolpaths, materials, and machine operation.</div>
     </div>
-    <a href="../week07/" class="card-link">Open Week 07 →</a>
+    <a href="./week07/" class="card-link">Open Week 07 →</a>
   </div>
 
   <div class="card-item">
@@ -137,7 +137,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Electronics Design</div>
       <div class="card-desc">Circuit design and PCB layout using KiCad.</div>
     </div>
-    <a href="../week08/" class="card-link">Open Week 08 →</a>
+    <a href="./week08/" class="card-link">Open Week 08 →</a>
   </div>
 
   <div class="card-item">
@@ -146,7 +146,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Input Devices</div>
       <div class="card-desc">Sensors and other devices that provide input to a project.</div>
     </div>
-    <a href="../week09/" class="card-link">Open Week 09 →</a>
+    <a href="./week09/" class="card-link">Open Week 09 →</a>
   </div>
 
   <div class="card-item">
@@ -155,7 +155,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Output Devices</div>
       <div class="card-desc">Devices such as motors, displays, and LEDs that produce output.</div>
     </div>
-    <a href="../week10/" class="card-link">Open Week 10 →</a>
+    <a href="./week10/" class="card-link">Open Week 10 →</a>
   </div>
 
   <div class="card-item">
@@ -164,7 +164,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Application & Interface Design</div>
       <div class="card-desc">Designing applications and user interfaces for project interaction.</div>
     </div>
-    <a href="../week11/" class="card-link">Open Week 11 →</a>
+    <a href="./week11/" class="card-link">Open Week 11 →</a>
   </div>
 
   <div class="card-item">
@@ -173,7 +173,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Networking & Communications</div>
       <div class="card-desc">Connecting devices and sending data between them.</div>
     </div>
-    <a href="../week12/" class="card-link">Open Week 12 →</a>
+    <a href="./week12/" class="card-link">Open Week 12 →</a>
   </div>
 
   <div class="card-item">
@@ -182,7 +182,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Molding & Casting</div>
       <div class="card-desc">Designing molds and making cast objects.</div>
     </div>
-    <a href="../week13/" class="card-link">Open Week 13 →</a>
+    <a href="./week13/" class="card-link">Open Week 13 →</a>
   </div>
 
   <div class="card-item">
@@ -191,7 +191,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Mechanical Design & Machine Design</div>
       <div class="card-desc">Designing mechanical parts and machines.</div>
     </div>
-    <a href="../week14/" class="card-link">Open Week 14 →</a>
+    <a href="./week14/" class="card-link">Open Week 14 →</a>
   </div>
 
   <div class="card-item">
@@ -200,7 +200,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Wildcard Week</div>
       <div class="card-desc">Exploring a topic or making a project of your choice.</div>
     </div>
-    <a href="../week15/" class="card-link">Open Week 15 →</a>
+    <a href="./week15/" class="card-link">Open Week 15 →</a>
   </div>
 
   <div class="card-item">
@@ -209,7 +209,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Applications & Implications</div>
       <div class="card-desc">Considering the uses and effects of your project.</div>
     </div>
-    <a href="../week16/" class="card-link">Open Week 16 →</a>
+    <a href="./week16/" class="card-link">Open Week 16 →</a>
   </div>
 
   <div class="card-item">
@@ -218,7 +218,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Invention, Intellectual Property & Income</div>
       <div class="card-desc">Inventions, intellectual property, licensing, and business models.</div>
     </div>
-    <a href="../week17/" class="card-link">Open Week 17 →</a>
+    <a href="./week17/" class="card-link">Open Week 17 →</a>
   </div>
 
   <div class="card-item">
@@ -227,7 +227,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Project Development</div>
       <div class="card-desc">Developing and documenting your final project.</div>
     </div>
-    <a href="../week18/" class="card-link">Open Week 18 →</a>
+    <a href="./week18/" class="card-link">Open Week 18 →</a>
   </div>
 
   <div class="card-item">
@@ -236,7 +236,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Project Presentation</div>
       <div class="card-desc">Preparing and presenting your final project.</div>
     </div>
-    <a href="../week19/" class="card-link">Open Week 19 →</a>
+    <a href="./week19/" class="card-link">Open Week 19 →</a>
   </div>
 
   <div class="card-item">
@@ -245,7 +245,7 @@ Select a week below to explore its documentation, code, and CAD models.
       <div class="card-subtitle">Final Graduation & Assessment</div>
       <div class="card-desc">Final project assessment and Fab Academy graduation.</div>
     </div>
-    <a href="../week20/" class="card-link">Open Week 20 →</a>
+    <a href="./week20/" class="card-link">Open Week 20 →</a>
   </div>
 
 </div>
