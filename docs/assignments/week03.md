@@ -1,61 +1,221 @@
-# 3. Computer Aided design
+# Week 03. Լազերային կտրում
 
-This week I worked on defining my final project idea and started to getting used to the documentation process.
+Այս շաբաթ աշխատանքս կենտրոնացած էր լազերային կտրման և լազերային հաստոցի ուսումնասիրման վրա։ FreeCAD-ում գծեցի իրար միացող դետալների պարամետրիկ սկետչեր և աշխատեցի **100 Վտ CO₂ լազերային հաստոցով**։
 
-## Research
+![Արդյունք՝ իրար միացված լիքը և ցանցավոր դետալները](../images/week03/joint.jpg)
 
-"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+*Արդյունք՝ իրար միացված լիքը և ցանցավոր դետալները*
 
-> "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+## 1. CO₂ լազերային հաստոցը
 
-## Useful links
+CO₂ լազերը ստեղծում է աչքին անտեսանելի ինֆրակարմիր ճառագայթ (ալիքի երկարությունը՝ մոտ 10.6 մկմ)։ Ոսպնյակը ճառագայթը կենտրոնացնում է փոքր կետի վրա։ Այդ կետում նյութը տաքանում է, այրվում կամ գոլորշիանում։ **100 Վտ**-ը լազերի հզորության դասն է։
 
-- [Jekyll](http://jekyll.org)
-- [Google](http://google.com)
-- [Markdown](https://en.wikipedia.org/wiki/Markdown)
+![Հաստոցի աշխատանքային սեղանը՝ նրբատախտակով, մեղրախորիսխ հիմքով և լազերային գլխիկով](../images/week03/laser_bed.jpg)
 
-## Code Example
+*Հաստոցի աշխատանքային սեղանը՝ նրբատախտակով, մեղրախորիսխ հիմքով և լազերային գլխիկով*
 
-Use the three backticks to separate code.
+### 1.1 Հիմնական մասերը
 
-```
-// the setup function runs once when you press reset or power the board
-void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
-}
+| Մաս | Ինչի համար է |
+| --- | --- |
+| CO₂ լազերային խողովակ | Ստեղծում է լազերային ճառագայթը |
+| Հայելիներ | Ճառագայթն ուղղում են դեպի գլխիկ |
+| Կենտրոնացնող ոսպնյակ | Ճառագայթը հավաքում է փոքր կետի վրա |
+| Լազերային գլխիկ | Շարժվում է X և Y ուղղություններով |
+| Ուղեցույցներ և շարժիչներ | Ապահովում են գլխիկի շարժումը |
+| Մեղրախորիսխ սեղան | Պահում է նյութը և թույլ տալիս օդի անցումը |
+| Օդի մատուցում (air assist) | Հեռացնում է ծուխը կտրման կետից և նվազեցնում բոցավառման վտանգը |
+| Արտաձգիչ օդափոխություն | Դուրս է հանում ծուխն ու գազերը |
+| Սառեցման համակարգ | Պաշտպանում է լազերային խողովակը գերտաքացումից |
 
-// the loop function runs over and over again forever
-void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
-}
-```
+### 1.2 100 Վտ հաստոցի բնութագրերի օրինակ
 
-## Gallery
+Աշխատանքային դաշտը, արագությունը և մյուս բնութագրերը կախված են հաստոցի մոդելից։ Ստորև [OMTech 100W Max-1060R](https://www.omtech.au/products/100w-co2-laser-engraver-cutter-usb-1060-us) մոդելի տվյալներն են՝ **որպես օրինակ**։ Դրանք իմ օգտագործած հաստոցի անձնագրային տվյալները չեն։
 
-![](../images/sample-photo.jpg)
+| Բնութագիր | Օրինակ մոդելի արժեքը |
+| --- | --- |
+| Լազերի հզորություն | 100 Վտ, CO₂ |
+| Աշխատանքային դաշտ | 1000 × 600 մմ |
+| Խողովակի երկարություն | 1450 մմ |
+| Խողովակի գնահատված ռեսուրս | 12 000 ժամ |
+| Փորագրման առավելագույն արագություն | 600 մմ/վ |
+| Ոչ մետաղական նյութի հաստություն | մինչև 10 մմ |
+| Կառավարիչ | Ruida, LCD վահանակով |
+| Ծրագրեր | RDWorks v8, համատեղելի է նաև LightBurn-ի հետ |
+| Ֆայլերի օրինակներ | DXF, SVG, AI, PDF, PLT |
 
-## Video
+Առավելագույն հաստությունն ու արագությունը կտրման պատրաստի կարգավորումներ չեն։ Դրանք ընտրվում են կոնկրետ նյութի համար՝ փորձնական կտրումով։
 
-### From Vimeo
+### 1.3 Անվտանգություն
 
-<iframe src="https://player.vimeo.com/video/10048961" width="640" height="480" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-<p><a href="https://vimeo.com/10048961">Sound Waves</a> from <a href="https://vimeo.com/radarboy">George Gally (Radarboy)</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
+- Աշխատող հաստոցը **երբեք չթողնել առանց հսկողության**։
+- Միացնել արտաձգիչ օդափոխությունը և օդի մատուցումը։
+- Մոտակայքում ունենալ կրակմարիչ։
+- Չշրջանցել կափարիչի և մյուս պաշտպանիչ համակարգերի անջատիչները։
+- **Չկտրել PVC (վինիլ)** և քլոր պարունակող այլ նյութեր. դրանք առաջացնում են թունավոր և քայքայիչ գազեր։
+- Անհայտ կազմով նյութը չկտրել։
+- Կտրումից հետո մի փոքր սպասել, որ ծուխը դուրս գա, ապա բացել կափարիչը։
+- Սեղանը պարբերաբար մաքրել կտորներից և փոշուց։
 
-### From Youtube
+Աղբյուր՝ [Stanford EHS, Laser Cutters Safety Guidance](https://ehs.stanford.edu/wp-content/uploads/Laser-Cutters-Safety-Guidance.pdf)։
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/jjNgJFemlC4" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+## 2. Պարամետրերի սահմանումը FreeCAD-ում
 
-## 3D Models
+Օգտագործեցի **FreeCAD 1.1.4**-ը։ Հիմնական չափերը գրեցի **Params** աղյուսակում և սկետչի չափերին տվեցի արտահայտություններ (**fx**)։
 
-<div class="sketchfab-embed-wrapper"><iframe width="640" height="480" src="https://sketchfab.com/models/658c8f8a2f3042c3ad7bdedd83f1c915/embed" frameborder="0" allow="autoplay; fullscreen; vr" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+![FreeCAD-ի ծառը և Params աղյուսակը](../images/week03/params.png)
 
-<p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;">
-    <a href="https://sketchfab.com/models/658c8f8a2f3042c3ad7bdedd83f1c915?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Dita&#39;s Gown</a>
-    by <a href="https://sketchfab.com/francisbitontistudio?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Francis Bitonti Studio</a>
-    on <a href="https://sketchfab.com?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a>
-</p>
-</div>
+*FreeCAD-ի ծառը և Params աղյուսակը*
+
+### 2.1 Աղյուսակի պարամետրերը
+
+![Պարամետրերի անվանումներն ու արժեքները](../images/week03/params_table.png)
+
+*Պարամետրերի անվանումներն ու արժեքները*
+
+| Պարամետր | Արժեք (մմ) | Նշանակություն |
+| --- | --- | --- |
+| Body side | 50.00 | Կենտրոնական քառակուսու կողմը |
+| Tab width | 10.10 | Ատամի գծագրային լայնությունը |
+| Tab length | 10.00 | Ատամի երկարությունը |
+| Top/bottom tab gap | 9.90 | Վերևի կամ ներքևի երկու ատամների միջև հեռավորությունը |
+| Top/bottom tab margin | 9.95 | Անկյունից մինչև վերևի ատամ |
+| Side gap | 9.85 | Կողային երեք ատամների միջև հեռավորությունը |
+| Margin + tab length | 19.95 | Եզրային հեռավորության և ատամի երկարության գումարը |
+| Hole size (green) | 10.00 | Քառակուսի անցքի կողմը |
+| Grid bar width | 10.00 | Ցանցի շերտի լայնությունը |
+| Hole column 1 / 2 | 20.00 / 40.00 | Անցքերի սյուների X դիրքերը |
+| Hole row 1 / 2 | 10.00 / 30.00 | Անցքերի շարքերի Y դիրքերը |
+| Sketch spacing | 20.00 | Երկու սկետչերի միջև հեռավորությունը |
+| Green sketch offset | 90.00 | Երկրորդ սկետչի տեղաշարժը (70 + 20) |
+| kerf | 0.10 | Լազերի կտրվածքի լայնության հաշվարկային արժեքը |
+
+### 2.2 Ինչպես ավելացնել պարամետր
+
+1. **Spreadsheet** միջավայրում ստեղծել աղյուսակ և անվանել **Params**։
+2. A սյունակում գրել անունը, B սյունակում՝ արժեքը `mm` միավորով։
+3. Ընտրել արժեքի բջիջը և **Alias** դաշտում գրել կարճ անուն՝ առանց բացատի։
+4. Սկետչում չափը ավելացնելիս սեղմել **fx** և գրել `<<Params>>.alias_անունը`։
+
+### 2.3 Չափերի կապը
+
+Աղյուսակի արժեքները համապատասխանում են հետևյալ հարաբերություններին (10 մմ-ը ատամի անվանական լայնությունն է).
+
+| Չափ | Հաշվարկ | Արդյունք (մմ) |
+| --- | --- | --- |
+| Ատամի լայնություն | 10 + kerf | 10.10 |
+| Վերևի ատամների միջև | 10 − kerf | 9.90 |
+| Եզրային հեռավորություն | (50 − 2 × 10.1 − 9.9) / 2 | 9.95 |
+| Կողային ատամների միջև | (50 − 3 × 10.1) / 2 | 9.85 |
+| Դետալի ամբողջ լայնություն և բարձրություն | 50 + 2 × 10 | 70.00 |
+
+## 3. Գծման ընթացքը
+
+### 3.1 Սկետչի ստեղծում
+
+1. Բացել նոր ֆայլ և ընտրել **Sketcher** միջավայրը։
+2. Ստեղծել նոր սկետչ **XY** հարթության վրա։
+3. **Line** կամ **Polyline** գործիքով գծել դետալի փակ ուրվագիծը։
+4. Ավելացնել կապանքներն ու չափերը։
+
+![Sketcher-ի գծման և կապանքների գործիքները](../images/week03/toolbar.png)
+
+*Sketcher-ի գծման և կապանքների գործիքները*
+
+### 3.2 Լիքը դետալը (Sketch_Blue_Solid)
+
+Դետալի կենտրոնը 50 × 50 մմ քառակուսի է։ Վերևում և ներքևում ունի **2-ական ատամ**, իսկ աջ ու ձախ կողմերում՝ **3-ական ատամ**։
+
+![Սխեմա. ուրվագծի հիմնական չափերը (մմ)](../images/week03/scheme_outline.svg)
+
+*Սխեմա. ուրվագծի հիմնական չափերը (մմ)*
+
+![Լիքը դետալի սկետչը խմբագրման ռեժիմում. Fully constrained](../images/week03/sketch_solid.png)
+
+*Լիքը դետալի սկետչը խմբագրման ռեժիմում. Fully constrained*
+
+Օգտագործած հիմնական կապանքները.
+
+- **Coincident**՝ միացնում է գծերի ծայրերը, որ ուրվագիծը փակ լինի։
+- **Horizontal / Vertical**՝ պահում է գծերը հորիզոնական կամ ուղղահայաց։
+- **Equal (=)**՝ նույն երկարությունն է տալիս կրկնվող հատվածներին։ Այդպես պետք չէ ամեն գծի համար առանձին չափ դնել։
+- **Distance**՝ տալիս է չափը, որը կապվում է աղյուսակին։
+
+![Անվանված չափերը (օրինակ՝ tab_w, tab_gap) և fx նշանը](../images/week03/dimensions.png)
+
+*Անվանված չափերը (օրինակ՝ tab_w, tab_gap) և fx նշանը*
+
+Երբ վերևում երևում է **Fully constrained**, և գծերը կանաչ են, սկետչը լրիվ սահմանված է։
+
+### 3.3 Ցանցավոր դետալը (Sketch_Green_Grid)
+
+Երկրորդ դետալի արտաքին ուրվագիծը նույն ձևն ունի։ Ներսում ավելացված են **4 քառակուսի անցք**՝ 10 × 10 մմ։ Անցքերի դիրքերը տրված են `hole…_x` և `hole…_y` չափերով, իսկ հավասար կողմերի համար օգտագործված է **Equal** կապանքը։
+
+![Ցանցավոր դետալի սկետչը և անցքերի չափերը](../images/week03/sketch_grid.png)
+
+*Ցանցավոր դետալի սկետչը և անցքերի չափերը*
+
+![Երկու պատրաստի սկետչերը](../images/week03/sketches.png)
+
+*Երկու պատրաստի սկետչերը*
+
+## 4. Լազերի kerf-ը և դետալների միացումը
+
+**Kerf**-ը լազերի այրած ու հեռացրած նյութի լայնությունն է։ Եթե գծի կենտրոնով կտրենք, ատամը կստացվի գծագրածից մի փոքր նեղ, իսկ ակոսը՝ մի փոքր լայն։
+
+![Սխեմա. kerf-ի ազդեցությունը դետալի չափի վրա (մասշտաբը պայմանական է)](../images/week03/scheme_kerf.svg)
+
+*Սխեմա. kerf-ի ազդեցությունը դետալի չափի վրա (մասշտաբը պայմանական է)*
+
+0.10 մմ kerf-ի դեպքում հաշվարկը հետևյալն է (եթե լազերի ծրագիրը լրացուցիչ kerf-ի ուղղում չի կիրառում).
+
+| Տարր | Գծագրում (մմ) | Կտրելուց հետո, հաշվարկով (մմ) |
+| --- | --- | --- |
+| Ատամ | 10.10 | ≈ 10.00 |
+| Կողային ակոս | 9.85 | ≈ 9.95 |
+| Վերևի ատամների միջև ակոս | 9.90 | ≈ 10.00 |
+
+Միացնելիս մի դետալի 2 ատամով կողմը մտնում է մյուսի 3 ատամով կողմի մեջ։ Հաշվարկով կողային ակոսներում ստացվում է մոտ 0.05 մմ ձգվածություն, իսկ միջին ակոսում բացակը մոտ 0 է։ Իրական ամրությունը կախված է նյութից և հաստոցի կարգավորումներից։
+
+kerf-ը ճշտելու համար կարելի է կտրել 20 × 20 մմ փորձնական քառակուսի և չափել այն շտանգենկարկինով։ Մոտավորապես՝ **kerf = 20 − ստացված չափ**։
+
+## 5. Կտրումը լազերային հաստոցով
+
+### 5.1 Աշխատանքի հերթականությունը
+
+1. FreeCAD-ից արտահանել սկետչերը 2D ձևաչափով (օրինակ՝ **DXF** կամ **SVG**)։
+2. Ֆայլը բացել լազերի կառավարման ծրագրում և ստուգել չափերը (դետալը՝ 70 × 70 մմ)։
+3. Նյութը հարթ դնել մեղրախորիսխ սեղանին։
+4. Կարգավորել ֆոկուսը և կտրման սկզբնակետը։
+5. Ընտրել նյութին համապատասխան հզորությունն ու արագությունը։
+6. **Frame** ֆունկցիայով ստուգել, որ կտրման տիրույթը տեղավորվում է նյութի վրա։
+7. Միացնել օդափոխությունն ու օդի մատուցումը, փակել կափարիչը և սկսել կտրումը։
+8. Ամբողջ ընթացքում հետևել հաստոցին։
+9. Ավարտից և ծխի հեռացումից հետո հանել դետալները։
+
+### 5.2 Իմ կտրման տվյալները
+
+| Տվյալ | Արժեք |
+| --- | --- |
+| Նյութ | Փայտե թիթեղ (լրացնել տեսակը) |
+| Նյութի հաստություն | (լրացնել) մմ |
+| Հզորություն | (լրացնել) % |
+| Արագություն | (լրացնել) մմ/վ |
+| Անցումների քանակ | (լրացնել) |
+| Լազերի ծրագիր | (լրացնել) |
+
+## 6. Արդյունք
+
+![Վերևում՝ կտրված ուրվագծերը, ներքևում՝ դետալները հանելուց հետո մնացած բացվածքները](../images/week03/cut_detail.jpg)
+
+*Վերևում՝ կտրված ուրվագծերը, ներքևում՝ դետալները հանելուց հետո մնացած բացվածքները*
+
+![Երկու դետալի միացումը](../images/week03/joint.jpg)
+
+*Երկու դետալի միացումը*
+
+Դետալների ատամներն ու ակոսները մտնում են իրար մեջ։ Կտրված եզրերը մուգ են, ինչը լազերի ջերմային ազդեցության հետքն է։
+
+## 7. Եզրակացություն
+
+Այս շաբաթ ուսումնասիրեցի CO₂ լազերային հաստոցը և FreeCAD-ում պատրաստեցի պարամետրիկ սկետչեր։ Աշխատեցի կապանքների, անվանված չափերի և Params աղյուսակի հետ։ Սովորեցի, որ իրար միացող դետալներ նախագծելիս պետք է հաշվի առնել լազերի kerf-ը։
