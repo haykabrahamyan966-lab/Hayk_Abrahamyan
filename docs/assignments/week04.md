@@ -1,61 +1,734 @@
-# 4. Computer controlled cutting
+# Week 04. Ծրագրավորման լեզուներ, միկրոկոնտրոլերներ և գրաֆային ալգորիթմներ
 
-This week I worked on defining my final project idea and started to getting used to the documentation process.
+Այս շաբաթ ուսումնասիրեցի երեք թեմա.
 
-## Research
+1. **Ծրագրավորման լեզուներ**՝ Assembler, C, C++, Python։
+2. **Միկրոկոնտրոլերներ (MCU)**՝ ATmega328P, STM32, ESP32, RP2040 և ATSAMD21։
+3. **Ալգորիթմներ**՝ BFS, DFS, Dijkstra։
 
-"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+![Շաբաթվա թեմաները դասի գրատախտակին](../images/week04/board.jpg)
 
-> "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+*Շաբաթվա թեմաները դասի գրատախտակին*
 
-## Useful links
+---
 
-- [Jekyll](http://jekyll.org)
-- [Google](http://google.com)
-- [Markdown](https://en.wikipedia.org/wiki/Markdown)
+## 1. Ծրագրավորման լեզուներ
 
-## Code Example
+Պրոցեսորը կատարում է միայն **մեքենայական կոդ**։ Ծրագրավորման լեզուն թույլ է տալիս մարդուն հրահանգները գրել ավելի հասկանալի ձևով։ Որքան բարձր է լեզվի մակարդակը, այնքան ավելի քիչ ենք մտածում ապարատային մանրամասների մասին։
 
-Use the three backticks to separate code.
+![Լեզուների մակարդակները (պարզեցված սխեմա)](../images/week04/levels.svg)
 
+*Լեզուների մակարդակները (պարզեցված սխեմա)*
+
+### 1.1 Assembler
+
+**Assembly** լեզուն ցածր մակարդակի լեզու է, իսկ **assembler**-ը այն մեքենայական կոդի վերածող ծրագիրն է (առօրյա խոսքում լեզուն էլ են անվանում assembler)։ Սովորաբար մեկ գրված հրահանգը համապատասխանում է մեկ պրոցեսորային հրահանգի։ Յուրաքանչյուր ճարտարապետություն (AVR, Arm, Xtensa) ունի իր հրահանգները, ուստի կոդը մեկից մյուսը ուղղակի չի տեղափոխվում։
+
+![Assembler կոդից մինչև միկրոկոնտրոլերի Flash հիշողություն (AVR GNU գործիքների օրինակ)](../images/week04/asm_flow.svg)
+
+*Assembler կոդից մինչև միկրոկոնտրոլերի Flash հիշողություն (AVR GNU գործիքների օրինակ)*
+
+**Հիմնական հասկացություններ**
+
+| Հասկացություն | Բացատրություն |
+| --- | --- |
+| Ռեգիստր | CPU-ի ներսի շատ արագ, փոքր հիշողություն (AVR-ում՝ r0–r31) |
+| Հրահանգ (mnemonic) | Գործողության կարճ անուն՝ `ldi`, `dec`, `rjmp` |
+| Պիտակ (label) | Կոդի տեղի անուն, ուր կարելի է անցնել |
+| Տակտ (cycle) | Պրոցեսորի աշխատանքի ժամանակային քայլ |
+
+| AVR հրահանգ | Ինչ է անում |
+| --- | --- |
+| `ldi r16, 5` | r16 ռեգիստրում գրում է 5 |
+| `add r16, r17` | r16 = r16 + r17 |
+| `dec r16` | r16-ից հանում է 1 |
+| `sbi port, bit` | Դարձնում է I/O ռեգիստրի բիթը 1 |
+| `brne label` | Անցնում է պիտակին, եթե վերջին արդյունքը 0 չէ |
+| `rcall` / `ret` | Կանչում է ենթածրագիր / վերադառնում է |
+
+**Օրինակ. LED-ի թարթում ATmega328P-ով** (PB5, 16 MHz, `blink.S`)
+
+```asm
+#include <avr/io.h>
+
+.global main
+main:
+    sbi _SFR_IO_ADDR(DDRB), 5     ; PB5-ը ելք
+loop:
+    sbi _SFR_IO_ADDR(PINB), 5     ; PINB-ում 1 գրելը շրջում է ելքը
+    rcall delay                   ; սպասել մոտ 0.5 վ
+    rjmp loop
+
+delay:                            ; ≈ 8 000 000 տակտ
+    ldi r18, 41
+    ldi r19, 150
+    ldi r20, 128
+1:  dec r20
+    brne 1b
+    dec r19
+    brne 1b
+    dec r18
+    brne 1b
+    ret
 ```
-// the setup function runs once when you press reset or power the board
+
+16 MHz-ի դեպքում 8 000 000 տակտը տևում է 0.5 վայրկյան։ `rcall`, `ret` և `rjmp` հրահանգներն ավելացնում են ևս մի քանի տակտ։
+
+- **Առավելություն**՝ ապարատի լիարժեք վերահսկում, ճշգրիտ ժամանակ, կոմպակտ կոդ։
+- **Թերություն**՝ գրելն ու սխալները գտնելը դժվար են, կոդը կախված է պրոցեսորից։
+- **Որտեղ է օգտագործվում**՝ startup կոդ, ընդհատումների և արագագործության համար կրիտիկական փոքր հատվածներ։
+
+### 1.2 C
+
+C-ն ստեղծել է **Դենիս Ռիթչին** Bell Labs-ում 1970-ականների սկզբին։ Այն կոմպիլացվող լեզու է և շատ տարածված է ներկառուցված համակարգերում։ C-ն միաժամանակ հասկանալի է և թույլ է տալիս աշխատել հիշողության ու ռեգիստրների հետ։
+
+![C ծրագրի կառուցման փուլերը](../images/week04/c_flow.svg)
+
+*C ծրագրի կառուցման փուլերը*
+
+| Թեմա | Օրինակ | Նշանակություն |
+| --- | --- | --- |
+| Տիպեր | `int`, `char`, `float`, `uint8_t` | Տվյալի տեսակն ու չափը |
+| Պայման | `if`, `else`, `switch` | Ճյուղավորում |
+| Ցիկլ | `for`, `while` | Կրկնություն |
+| Ֆունկցիա | `int sum(...)` | Կրկնակի օգտագործվող կոդ |
+| Զանգված | `uint8_t data[3]` | Նույն տիպի տարրերի հաջորդականություն |
+| Ցուցիչ | `int *p = &x;` | Պահում է հասցե |
+| Բիթային գործողություն | `&`, `^`, `~`, `<<` | Ռեգիստրի առանձին բիթերի կառավարում |
+
+**Լեզվի օրինակ** (համակարգչում աշխատող)
+
+```c
+#include <stdio.h>
+#include <stdint.h>
+
+int sum(const uint8_t *arr, int n) {
+    int s = 0;
+    for (int i = 0; i < n; i++) s += arr[i];
+    return s;
+}
+
+int main(void) {
+    uint8_t data[] = {10, 20, 30};
+    uint8_t reg = 0;
+    reg |=  (1 << 5);            /* 5-րդ բիթը դարձնել 1 */
+    printf("sum=%d reg=%d\n", sum(data, 3), reg);
+    reg &= ~(1 << 5);            /* 5-րդ բիթը դարձնել 0 */
+    printf("reg=%d\n", reg);
+    return 0;
+}
+```
+
+Արդյունքը.
+
+```text
+sum=60 reg=32
+reg=0
+```
+
+**Օրինակ ATmega328P-ի համար.** նույն LED-ի թարթումը
+
+```c
+#define F_CPU 16000000UL
+#include <avr/io.h>
+#include <util/delay.h>
+
+int main(void) {
+    DDRB |= (1 << DDB5);          // PB5-ը ելք
+    while (1) {
+        PORTB ^= (1 << PORTB5);   // շրջել վիճակը
+        _delay_ms(500);
+    }
+}
+```
+
+- **Առավելություն**՝ արագ է, քիչ ռեսուրս է պահանջում, ունի կոմպիլյատորներ բազմաթիվ չիպերի համար։
+- **Թերություն**՝ հիշողությունը պետք է զգույշ կառավարել։ Զանգվածի սահմանից դուրս գրելը կամ սխալ ցուցիչը կարող են դժվար գտնվող սխալ առաջացնել։
+
+### 1.3 C++
+
+C++-ը սկսել է մշակել **Բյարնե Ստրաուստրուպը** 1979 թվականին՝ C-ի հիման վրա։ «C++» անունը ստացել է 1983-ին։ Այն պահպանում է C-ի ցածր մակարդակի հնարավորությունների մեծ մասը և ավելացնում դասեր, կաղապարներ ու ստանդարտ գրադարան։
+
+![Դաս (class) և օբյեկտներ](../images/week04/cpp_class.svg)
+
+*Դաս (class) և օբյեկտներ*
+
+| Հնարավորություն | Ինչ է տալիս |
+| --- | --- |
+| Դաս և օբյեկտ | Տվյալներն ու դրանց ֆունկցիաները մեկ տեղում |
+| Ինկապսուլյացիա | Ներքին տվյալները թաքցվում են `private` մասում |
+| Ժառանգում | Նոր դաս՝ եղածի հիման վրա |
+| Պոլիմորֆիզմ | Նույն կանչը՝ տարբեր վարքով |
+| Կաղապար (template) | Նույն կոդը՝ տարբեր տիպերի համար |
+| STL | Պատրաստի `vector`, `queue`, `stack`, `priority_queue` |
+
+**Լեզվի օրինակ**
+
+```cpp
+#include <iostream>
+
+class Counter {
+    int value = 0;                 // փակ (private) տվյալ
+public:
+    void tick() { ++value; }
+    int get() const { return value; }
+};
+
+template <typename T>
+T maxOf(T a, T b) { return a > b ? a : b; }
+
+int main() {
+    Counter c;
+    c.tick(); c.tick();
+    std::cout << c.get() << ' ' << maxOf(3, 7) << '\n';
+}
+```
+
+Արդյունքը՝ `2 7`։
+
+**Arduino օրինակ.** թարթում առանց `delay()`-ի
+
+```cpp
+class Blinker {
+    int pin;
+    unsigned long period, last = 0;
+    bool state = false;
+public:
+    Blinker(int p, unsigned long ms) : pin(p), period(ms) {}
+    void begin() { pinMode(pin, OUTPUT); }
+    void update() {
+        if (millis() - last >= period) {
+            last = millis();
+            state = !state;
+            digitalWrite(pin, state);
+        }
+    }
+};
+
+Blinker led(LED_BUILTIN, 500);
+void setup() { led.begin(); }
+void loop()  { led.update(); }   // այստեղ կարելի է այլ գործ էլ անել
+```
+
+Arduino-ի `.ino` սկետչերը հիմնված են C++-ի վրա։
+
+- **Առավելություն**՝ մեծ ծրագիրը հեշտ է բաժանել մասերի, արագագործությունը բարձր է։
+- **Թերություն**՝ լեզուն մեծ է և բարդ։ Փոքր MCU-ում պետք է զգույշ լինել դինամիկ հիշողության հետ։
+
+### 1.4 Python
+
+Python-ը ստեղծել է **Գվիդո վան Ռոսումը**, առաջին թողարկումը եղել է 1991 թվականին։ Այն բարձր մակարդակի, դինամիկ տիպավորմամբ լեզու է։ Կոդի բլոկները որոշվում են բացատներով (indentation)։
+
+![Python ծրագրի կատարումը ստանդարտ CPython-ում](../images/week04/py_flow.svg)
+
+*Python ծրագրի կատարումը ստանդարտ CPython-ում*
+
+| Կառուցվածք | Օրինակ |
+| --- | --- |
+| Ցուցակ (list) | `[1, 2, 3]` |
+| Բառարան (dict) | `{"A": 0, "B": 5}` |
+| Բազմություն (set) | `{"A", "B"}` |
+| Ֆունկցիա | `def f(x):` |
+| Մոդուլ | `import heapq` |
+
+**Լեզվի օրինակ**
+
+```python
+readings = [21.5, 22.0, 23.1]
+average = sum(readings) / len(readings)
+print(f"Միջինը՝ {average:.1f}")
+
+def is_hot(t, limit=22.5):
+    return t > limit
+
+print([t for t in readings if is_hot(t)])
+```
+
+Արդյունքը.
+
+```text
+Միջինը՝ 22.2
+[23.1]
+```
+
+Միկրոկոնտրոլերների վրա օգտագործվում են **MicroPython**-ը և **CircuitPython**-ը։ Դրանք Python-ի իրականացումներ են սահմանափակ ռեսուրսներով սարքերի համար։ ATmega328P-ի 2 KB SRAM-ը սովորաբար բավարար չէ դրանց համար։
+
+- **Առավելություն**՝ կարճ և ընթեռնելի կոդ, արագ փորձարկում, բազմաթիվ գրադարաններ։
+- **Թերություն**՝ սովորաբար ավելի դանդաղ է և ավելի շատ հիշողություն է պահանջում, քան C-ն կամ C++-ը։
+
+### 1.5 Լեզուների համեմատություն
+
+| Հատկանիշ | Assembler | C | C++ | Python |
+| --- | --- | --- | --- | --- |
+| Մակարդակ | Ցածր | Միջինից ցածր | Բազմամակարդակ | Բարձր |
+| Կատարման ձև | Թարգմանվում է մեքենայական կոդի | Սովորաբար կոմպիլացվող | Սովորաբար կոմպիլացվող | Bytecode + ինտերպրետատոր |
+| Հիշողության կառավարում | Ձեռքով | Հիմնականում ձեռքով | Ձեռքով և ավտոմատացնող օբյեկտներով | Ավտոմատ |
+| Տեղափոխելիություն | Շատ ցածր | Բարձր (բացի ապարատային կոդից) | Բարձր (բացի ապարատային կոդից) | Բարձր (բացի ապարատային գրադարաններից) |
+| Սովորելու բարդություն | Բարձր | Միջին | Բարձր | Համեմատաբար ցածր |
+
+---
+
+## 2. Միկրոկոնտրոլերներ (MCU)
+
+**Միկրոկոնտրոլերը** փոքր համակարգիչ է մեկ չիպի վրա։ Այն ունի պրոցեսոր, հիշողություն և արտաքին սարքերի հետ աշխատելու բլոկներ։ Այն օգտագործվում է սենսորներ կարդալու և LED-եր, շարժիչներ ու այլ սարքեր կառավարելու համար։ Շարժիչը միանում է դրայվերի միջոցով, ոչ թե անմիջապես ելքին։
+
+![Միկրոկոնտրոլերի ընդհանուր կառուցվածքը (պարզեցված)](../images/week04/mcu_generic.svg)
+
+*Միկրոկոնտրոլերի ընդհանուր կառուցվածքը (պարզեցված)*
+
+| Տերմին | Բացատրություն |
+| --- | --- |
+| Flash | Ծրագիրը պահող հիշողություն, հոսանքն անջատելիս չի ջնջվում |
+| SRAM | Աշխատանքի ժամանակվա տվյալներ, հոսանքն անջատելիս կորչում են |
+| GPIO | Ծրագրով կառավարվող մուտք կամ ելք |
+| ADC / DAC | Անալոգ ազդանշանից թիվ / թվից անալոգ ազդանշան |
+| PWM | Իմպուլսի լայնության մոդուլյացիա՝ պայծառության կամ հզորության կառավարման համար |
+| UART, SPI, I2C | Այլ սարքերի հետ կապի ինտերֆեյսներ |
+| Timer | Ժամանակի չափում և պարբերական գործողություններ |
+| Interrupt | Իրադարձություն, որի դեպքում CPU-ն ժամանակավոր անցնում է հատուկ ֆունկցիայի |
+
+**Չիպը և պլատան նույն բանը չեն։** Օրինակ՝ Arduino Uno R3-ը պլատա է ATmega328P չիպով, Raspberry Pi Pico-ն՝ RP2040 չիպով։ Պլատայի հասանելի ոտքերի թիվը կարող է տարբերվել չիպի թվից։
+
+### 2.1 ATmega328P
+
+Microchip-ի (նախկինում՝ Atmel-ի) 8-բիթանոց **AVR** միկրոկոնտրոլեր է։ Հայտնի է Arduino Uno R3 և Nano պլատաներով։
+
+![ATmega328P-ի բլոկ-սխեման](../images/week04/atmega328p.svg)
+
+*ATmega328P-ի բլոկ-սխեման*
+
+- **Սնուցում**՝ 1.8–5.5 Վ։ 20 MHz-ի համար անհրաժեշտ է 4.5–5.5 Վ։
+- **ADC**՝ 6 կամ 8 ալիք՝ կախված կորպուսից։
+- **Ծրագրավորում**՝ Arduino IDE, Microchip Studio կամ avr-gcc, ISP ծրագրավորիչով կամ UART bootloader-ով։
+- **Լեզուներ**՝ Assembler, C, C++։
+- **Լավ է**՝ ուսուցման և պարզ կառավարման նախագծերի համար։
+- **Սահմանափակում**՝ քիչ SRAM, ներկառուցված USB և անլար կապ չունի։
+
+LED-ի օրինակները տրված են 1.1–1.3 բաժիններում։
+
+Աղբյուր՝ [Microchip, ATmega328P](https://www.microchip.com/en-us/product/atmega328p)։ Հաճախականությունը, սնուցումը, ADC-ն, timer-ները, PWM-ն և ինտերֆեյսները ճշտեք datasheet-ով։
+
+### 2.2 STM32
+
+**STM32**-ը STMicroelectronics-ի Arm Cortex-M միկրոկոնտրոլերների մեծ ընտանիք է։ Մոդելները շատ են և տարբերվում են արագությամբ, հիշողությամբ ու բլոկներով։ Որպես օրինակ ուսումնասիրեցի **STM32F103C8**-ը, որը հանդիպում է «Blue Pill» պլատաներում։
+
+![STM32F103C8-ի բլոկ-սխեման](../images/week04/stm32.svg)
+
+*STM32F103C8-ի բլոկ-սխեման*
+
+- **Սնուցում**՝ 2.0–3.6 Վ։
+- **ADC**՝ երկու 12-բիթանոց փոխակերպիչ, մինչև 16 ալիք (իրական թիվը կախված է կորպուսից)։
+- **Գործիքներ**՝ STM32CubeIDE, STM32CubeMX, Arduino core։
+- **Ծրագրավորում / debug**՝ ST-LINK (SWD)։
+- **Լավ է**՝ շարժիչների կառավարման, չափիչ և արդյունաբերական սարքերի նախագծերի համար։
+- **Սահմանափակում**՝ սկզբնական կարգավորումը (clock, periphery) ավելի բարդ է։
+
+**Օրինակ (HAL).** Blue Pill-ի PC13 LED-ը։ Կոդը դրվում է CubeMX-ով ստեղծված նախագծի `main` ցիկլում, որտեղ PC13-ը կարգավորված է որպես ելք։
+
+```c
+while (1) {
+    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
+    HAL_Delay(500);
+}
+```
+
+Աղբյուր՝ [ST, STM32F103C8](https://www.st.com/en/microcontrollers-microprocessors/stm32f103c8.html)։
+
+### 2.3 ESP32
+
+**ESP32**-ը Espressif-ի միկրոկոնտրոլեր է ներկառուցված **Wi-Fi** և **Bluetooth** կապով։ Այս բաժինը վերաբերում է սկզբնական ESP32 շարքին։ ESP32-S3, C3 և մյուս շարքերն ունեն այլ բնութագրեր։
+
+![ESP32-ի բլոկ-սխեման](../images/week04/esp32.svg)
+
+*ESP32-ի բլոկ-սխեման*
+
+- **Սնուցում**՝ 2.3–3.6 Վ, սովորաբար 3.3 Վ։
+- **GPIO**՝ մինչև 34, որոնցից մի մասը միայն մուտք է, մի մասն էլ մոդուլներում զբաղված է կամ ունի սահմանափակումներ։
+- **Էներգախնայողություն**՝ Light-sleep, Deep-sleep և այլ ռեժիմներ։
+- **Գործիքներ**՝ ESP-IDF, Arduino IDE, MicroPython։
+- **Լավ է**՝ IoT, խելացի տուն, web server, անլար սենսորներ։
+- **Սահմանափակում**՝ անլար կապի ժամանակ հոսանքի ծախսը մեծանում է։ Սնուցման աղբյուրը պետք է բավարար լինի։
+
+**Օրինակ (Arduino).** Wi-Fi ցանցերի որոնում
+
+```cpp
+#include <WiFi.h>
+
 void setup() {
-  // initialize digital pin LED_BUILTIN as an output.
-  pinMode(LED_BUILTIN, OUTPUT);
+    Serial.begin(115200);
+    WiFi.mode(WIFI_STA);
 }
 
-// the loop function runs over and over again forever
 void loop() {
-  digitalWrite(LED_BUILTIN, HIGH);   // turn the LED on (HIGH is the voltage level)
-  delay(1000);                       // wait for a second
-  digitalWrite(LED_BUILTIN, LOW);    // turn the LED off by making the voltage LOW
-  delay(1000);                       // wait for a second
+    int n = WiFi.scanNetworks();
+    for (int i = 0; i < n; i++) {
+        Serial.print(WiFi.SSID(i));
+        Serial.print("  ");
+        Serial.println(WiFi.RSSI(i));   // ազդանշանի ուժը, dBm
+    }
+    delay(5000);
 }
 ```
 
-## Gallery
+Աղբյուր՝ [Espressif, ESP32 Series Datasheet](https://documentation.espressif.com/esp32_datasheet_en.html)։
 
-![](../images/sample-photo.jpg)
+### 2.4 RP2040
 
-## Video
+**RP2040**-ը Raspberry Pi-ի առաջին սեփական միկրոկոնտրոլերն է։ Այն օգտագործվում է **Raspberry Pi Pico** պլատայում։ Raspberry Pi Pico-ն միկրոկոնտրոլերային պլատա է, ոչ թե Linux համակարգիչ։
 
-### From Vimeo
+![RP2040-ի բլոկ-սխեման](../images/week04/rp2040.svg)
 
-<iframe src="https://player.vimeo.com/video/10048961" width="640" height="480" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe>
-<p><a href="https://vimeo.com/10048961">Sound Waves</a> from <a href="https://vimeo.com/radarboy">George Gally (Radarboy)</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
+*RP2040-ի բլոկ-սխեման*
 
-### From Youtube
+- **Երկու միջուկ**՝ կարելի է գործերը բաժանել դրանց միջև։
+- **PIO (Programmable I/O)**՝ փոքր ծրագրավորվող ավտոմատներ, որոնք CPU-ից անկախ ձևավորում կամ կարդում են ճշգրիտ ազդանշաններ։
+- **Flash**՝ չիպի ներսում չկա, միանում է դրսից։
+- **Ծրագրի բեռնում**՝ BOOTSEL ռեժիմում `.uf2` ֆայլը քաշելով USB սկավառակի վրա։
+- **Գործիքներ**՝ Pico SDK (C/C++), MicroPython, Arduino core։
+- **Սահմանափակում**՝ սկզբնական Pico-ն Wi-Fi չունի (Pico W-ն ունի առանձին անլար կապի չիպ)։
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/jjNgJFemlC4" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+**Օրինակ (MicroPython).** Pico-ի ներկառուցված LED-ը (GP25) Timer-ով
 
-## 3D Models
+```python
+from machine import Pin, Timer
 
-<div class="sketchfab-embed-wrapper"><iframe width="640" height="480" src="https://sketchfab.com/models/658c8f8a2f3042c3ad7bdedd83f1c915/embed" frameborder="0" allow="autoplay; fullscreen; vr" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
+led = Pin(25, Pin.OUT)
+timer = Timer()
+timer.init(freq=2, mode=Timer.PERIODIC,
+           callback=lambda t: led.toggle())
+```
 
-<p style="font-size: 13px; font-weight: normal; margin: 5px; color: #4A4A4A;">
-    <a href="https://sketchfab.com/models/658c8f8a2f3042c3ad7bdedd83f1c915?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Dita&#39;s Gown</a>
-    by <a href="https://sketchfab.com/francisbitontistudio?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Francis Bitonti Studio</a>
-    on <a href="https://sketchfab.com?utm_medium=embed&utm_source=website&utm_campaign=share-popup" target="_blank" style="font-weight: bold; color: #1CAAD9;">Sketchfab</a>
-</p>
-</div>
+Pico W-ում ներկառուցված LED-ի համար գրվում է `Pin("LED", Pin.OUT)`։
+
+Աղբյուրներ՝ [Raspberry Pi, RP2040 Specifications](https://www.raspberrypi.com/products/rp2040/specifications/), [RP2040 փաստաթղթեր](https://www.raspberrypi.com/documentation/microcontrollers/silicon.html)։
+
+### 2.5 ATSAMD21G18
+
+**SAM D21**-ը Microchip-ի 32-բիթանոց Arm Cortex-M0+ շարքն է։ **ATSAMD21G18**-ն օգտագործվում է, օրինակ, Arduino Zero և Seeed Studio XIAO SAMD21 պլատաներում։
+
+![ATSAMD21G18-ի բլոկ-սխեման](../images/week04/samd21.svg)
+
+*ATSAMD21G18-ի բլոկ-սխեման*
+
+- **SERCOM**՝ ունիվերսալ բլոկներ, որոնց դերը (UART, SPI, I2C) ընտրվում է ծրագրով։
+- **USB**՝ ներկառուցված, պլատան կարող է աշխատել որպես USB սարք, օրինակ՝ ստեղնաշար կամ մկնիկ։
+- **Սնուցում**՝ 1.62–3.63 Վ։ Ոտքերին 5 Վ տալ չի կարելի։
+- **Գործիքներ**՝ Arduino IDE, MPLAB X, CircuitPython։
+- **Լավ է**՝ փոքր USB սարքերի և սեփական պլատաների համար։
+
+**Օրինակ (Arduino).** USB Serial-ով անալոգ արժեքի ուղարկում
+
+```cpp
+void setup() {
+    Serial.begin(115200);
+    analogReadResolution(12);       // 0–4095
+}
+
+void loop() {
+    Serial.println(analogRead(A0));
+    delay(200);
+}
+```
+
+Աղբյուր՝ [Microchip, ATSAMD21G18](https://microchip.com/en-us/product/atsamd21g18)։ Էջից ճշտվել են միջուկը, Flash-ը և SRAM-ը։ Մյուս տվյալները ճշտեք datasheet-ով։
+
+### 2.6 MCU-ների համեմատություն
+
+| Հատկանիշ | ATmega328P | STM32F103C8 | ESP32 | RP2040 | ATSAMD21G18 |
+| --- | --- | --- | --- | --- | --- |
+| Բիթայնություն | 8 | 32 | 32 | 32 | 32 |
+| Միջուկ | AVR | Cortex-M3 | 1–2 × LX6 | 2 × Cortex-M0+ | Cortex-M0+ |
+| Առավելագույն MHz | 20 | 72 | 240 | 133 | 48 |
+| Ներքին Flash | 32 KB | 64 KB | կախված տարբերակից / հիմնականում արտաքին | չկա | 256 KB |
+| SRAM | 2 KB | 20 KB | 520 KB | 264 KB | 32 KB |
+| USB չիպի մեջ | Ոչ | Այո | Ոչ | Այո | Այո |
+| Անլար կապ | Ոչ | Ոչ | Wi-Fi, Bluetooth | Ոչ | Ոչ |
+
+**Ինչպես ընտրել.** պարզ ուսումնական նախագծի համար՝ ATmega328P։ Wi-Fi-ի համար՝ ESP32։ Ճշգրիտ ոչ ստանդարտ ազդանշանների համար՝ RP2040։ Բազմաթիվ timer-ների և արդյունաբերական ինտերֆեյսների համար՝ համապատասխան STM32։ Փոքր USB սարքի համար՝ SAMD21 կամ RP2040։
+
+---
+
+## 3. Գրաֆային ալգորիթմներ
+
+**Գրաֆը** կազմված է **գագաթներից** (vertex) և դրանք միացնող **եզրերից** (edge)։ Օրինակ՝ քաղաքները գագաթներ են, ճանապարհները՝ եզրեր։ Եզրի **կշիռը** կարող է լինել հեռավորությունը, ժամանակը կամ արժեքը։
+
+Բոլոր օրինակներում օգտագործվում է նույն չուղղորդված գրաֆը։ BFS-ն ու DFS-ը կշիռները հաշվի չեն առնում։
+
+![6 գագաթով և 7 եզրով կշռված գրաֆ](../images/week04/graph.svg)
+
+*6 գագաթով և 7 եզրով կշռված գրաֆ*
+
+Գրաֆը ծրագրում պահվում է **հարևանության ցուցակով** (adjacency list)։ Յուրաքանչյուր գագաթի համար պահվում են հարևանները։ Այստեղ հարևանները դասավորված են այբբենական կարգով։ Այլ հերթականության դեպքում BFS-ի և DFS-ի այցելության կարգը կարող է փոխվել։
+
+BFS-ը օգտագործում է **հերթ**, իսկ DFS-ը՝ **stack** կամ ռեկուրսիա։
+
+![Queue և Stack. տարբերությունը](../images/week04/queue_stack.svg)
+
+*Queue և Stack. տարբերությունը*
+
+### 3.1 BFS (Breadth-First Search)՝ որոնում լայնությամբ
+
+BFS-ը նախ այցելում է սկզբի բոլոր հարևաններին, հետո՝ դրանց հարևաններին, այսինքն՝ առաջ է շարժվում **մակարդակ առ մակարդակ**։
+
+**Քայլերը**
+
+1. Սկզբի գագաթը դնել հերթում և նշել որպես տեսած։
+2. Հերթի սկզբից հանել մեկ գագաթ։
+3. Նրա դեռ չտեսած հարևաններին նշել և ավելացնել հերթի վերջում։
+4. Կրկնել, մինչև հերթը դատարկվի։
+
+![Նարնջագույն եզրերը BFS ծառն են](../images/week04/bfs.svg)
+
+*Նարնջագույն եզրերը BFS ծառն են*
+
+| Քայլ | Հերթից հանված | Հերթում ավելացած | Հերթը քայլից հետո |
+| --- | --- | --- | --- |
+| 1 | A | B, C | B, C |
+| 2 | B | D | C, D |
+| 3 | C | E | D, E |
+| 4 | D | F | E, F |
+| 5 | E | — | F |
+| 6 | F | — | դատարկ |
+
+**Արդյունք՝** A → B → C → D → E → F (սա այցելության հերթն է, ոչ թե մեկ անընդհատ ճանապարհ)։
+
+**Կիրառություն**՝ չկշռված գրաֆում նվազագույն եզրերով ուղի, լաբիրինթոս, սոցիալական ցանցի «ընկերների ընկերներ»։ Ուղին վերականգնելու համար պետք է յուրաքանչյուր գագաթի համար պահել, թե որտեղից ենք եկել։
+
+### 3.2 DFS (Depth-First Search)՝ որոնում խորությամբ
+
+DFS-ը մեկ ճյուղով գնում է **հնարավորինս խորը**։ Երբ նոր հարևան չի մնում, վերադառնում է հետ (backtracking)։
+
+**Քայլերը**
+
+1. Այցելել գագաթը և նշել այն։
+2. Ընտրել առաջին չայցելած հարևանին և նույնը կրկնել նրա համար։
+3. Եթե չայցելած հարևան չկա, վերադառնալ նախորդ գագաթ։
+4. Ավարտել, երբ վերադառնում ենք սկզբից։
+
+![Նարնջագույն եզրերը DFS ծառն են](../images/week04/dfs.svg)
+
+*Նարնջագույն եզրերը DFS ծառն են*
+
+| Քայլ | Գործողություն | Ընթացիկ ուղին (stack) |
+| --- | --- | --- |
+| 1 | այցելել A | A |
+| 2 | այցելել B | A → B |
+| 3 | այցելել D | A → B → D |
+| 4 | այցելել E | A → B → D → E |
+| 5 | այցելել C | A → B → D → E → C |
+| 6 | վերադառնալ C-ից | A → B → D → E |
+| 7 | այցելել F | A → B → D → E → F |
+| 8 | վերադառնալ F-ից | A → B → D → E |
+| 9 | վերադառնալ E-ից | A → B → D |
+| 10 | վերադառնալ D-ից | A → B |
+| 11 | վերադառնալ B-ից | A |
+| 12 | վերադառնալ A-ից | դատարկ |
+
+**Արդյունք՝** A → B → D → E → C → F (այցելության հերթը)։
+
+**Կիրառություն**՝ ցիկլերի հայտնաբերում, կապակցված մասերի որոնում, topological sort (ուղղորդված ացիկլիկ գրաֆում), լաբիրինթոսի ստեղծում։ DFS-ը **չի երաշխավորում** կարճագույն ուղի։ Շատ խորը գրաֆում ռեկուրսիան կարող է լցնել stack-ը։
+
+### 3.3 Dijkstra ալգորիթմ
+
+**Էդսգեր Դեյկստրայի** ալգորիթմը (հրապարակված 1959-ին) գտնում է մեկ սկզբնական գագաթից մյուսները **նվազագույն գումարային կշռով** ուղիները։ Այն ճիշտ է աշխատում, երբ **բացասական կշիռներ չկան**։
+
+**Քայլերը**
+
+1. Սկզբի հեռավորությունը դարձնել 0, մյուսներինը՝ ∞։
+2. Չմշակվածներից ընտրել ամենափոքր հեռավորությամբ գագաթը։
+3. Յուրաքանչյուր հարևանի համար ստուգել. եթե `dist[u] + w < dist[v]`, ապա թարմացնել `dist[v]`-ն և հիշել, որ v եկանք u-ից (**relaxation**)։
+4. Կրկնել, մինչև հասանելի բոլոր գագաթները մշակվեն։
+
+**Քայլերի աղյուսակ.** յուրաքանչյուր տող ցույց է տալիս հեռավորությունները տվյալ գագաթը մշակելուց հետո։
+
+| Մշակված գագաթ (d) | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| սկիզբ | 0 | ∞ | ∞ | ∞ | ∞ | ∞ |
+| A (0) | 0 | 7 | 1 | ∞ | ∞ | ∞ |
+| C (1) | 0 | 7 | 1 | ∞ | 3 | ∞ |
+| E (3) | 0 | 7 | 1 | 4 | 3 | 9 |
+| D (4) | 0 | 5 | 1 | 4 | 3 | 7 |
+| B (5) | 0 | 5 | 1 | 4 | 3 | 7 |
+| F (7) | 0 | 5 | 1 | 4 | 3 | 7 |
+
+Ուշադրություն դարձրեք.
+
+- **B-ն** սկզբում 7 էր (ուղիղ A–B), հետո D-ի միջոցով դարձավ **5**։
+- **F-ը** սկզբում 9 էր (E-ի միջոցով), հետո D-ի միջոցով դարձավ **7**։
+
+![Վերջնական հեռավորությունները և կարճագույն ուղիների ծառը](../images/week04/dijkstra_graph.svg)
+
+*Վերջնական հեռավորությունները և կարճագույն ուղիների ծառը*
+
+**A-ից F կարճագույն ուղին՝** A → C → E → D → F, երկարությունը՝ 1 + 2 + 1 + 3 = **7**։ Օրինակ՝ A → B → D → F ուղին ունի ավելի քիչ եզրեր, բայց երկարությունը 7 + 1 + 3 = 11 է։
+
+**Կիրառություն**՝ նավիգացիա, ցանցերում փաթեթների երթուղավորում, ռոբոտի ճանապարհի ընտրություն։
+
+### 3.4 Ալգորիթմների համեմատություն
+
+V-ն գագաթների, E-ն եզրերի քանակն է։ Գնահատականները հարևանության ցուցակի համար են։
+
+| Հատկանիշ | BFS | DFS | Dijkstra (binary heap) |
+| --- | --- | --- | --- |
+| Տվյալների կառուցվածք | Queue | Stack / ռեկուրսիա | Priority queue |
+| Ժամանակ | O(V + E) | O(V + E) | O((V + E) log V) |
+| Հիշողություն | O(V) | O(V) | O(V + E) այս իրականացման մեջ |
+| Կշիռներ | Հաշվի չի առնում | Հաշվի չի առնում | Ոչ բացասական |
+| Կարճագույն ուղի | Այո, ըստ եզրերի քանակի | Չի երաշխավորում | Այո, ըստ կշիռների գումարի |
+
+Ժամանակի գնահատականները BFS-ի և DFS-ի դեպքում վերաբերում են ամբողջ հասանելի գրաֆի շրջանցմանը։
+
+### 3.5 Իրականացումը Python-ով
+
+```python
+from collections import deque
+import heapq
+
+graph = {
+    "A": [("B", 7), ("C", 1)],
+    "B": [("A", 7), ("D", 1)],
+    "C": [("A", 1), ("E", 2)],
+    "D": [("B", 1), ("E", 1), ("F", 3)],
+    "E": [("C", 2), ("D", 1), ("F", 6)],
+    "F": [("D", 3), ("E", 6)],
+}
+
+def bfs(start):
+    visited, queue, order = {start}, deque([start]), []
+    while queue:
+        node = queue.popleft()
+        order.append(node)
+        for nb, _ in graph[node]:
+            if nb not in visited:
+                visited.add(nb)
+                queue.append(nb)
+    return order
+
+def dfs(node, visited=None, order=None):
+    if visited is None:
+        visited, order = set(), []
+    visited.add(node)
+    order.append(node)
+    for nb, _ in graph[node]:
+        if nb not in visited:
+            dfs(nb, visited, order)
+    return order
+
+def dijkstra(start):
+    dist = {v: float("inf") for v in graph}
+    prev = {}
+    dist[start] = 0
+    pq = [(0, start)]
+    while pq:
+        d, node = heapq.heappop(pq)
+        if d > dist[node]:
+            continue          # հնացած գրառում
+        for nb, w in graph[node]:
+            if d + w < dist[nb]:
+                dist[nb] = d + w
+                prev[nb] = node
+                heapq.heappush(pq, (dist[nb], nb))
+    return dist, prev
+
+def path(prev, end):
+    p = [end]
+    while p[-1] in prev:
+        p.append(prev[p[-1]])
+    return p[::-1]
+
+print("BFS:", *bfs("A"))
+print("DFS:", *dfs("A"))
+dist, prev = dijkstra("A")
+print("Dist:", dist)
+print("A -> F:", " -> ".join(path(prev, "F")), "=", dist["F"])
+```
+
+Արդյունքը.
+
+```text
+BFS: A B C D E F
+DFS: A B D E C F
+Dist: {'A': 0, 'B': 5, 'C': 1, 'D': 4, 'E': 3, 'F': 7}
+A -> F: A -> C -> E -> D -> F = 7
+```
+
+### 3.6 Իրականացումը C++-ով (C++17)
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <climits>
+#include <functional>
+using namespace std;
+
+using Graph = vector<vector<pair<int,int>>>;   // {հարևան, կշիռ}
+
+void bfs(const Graph& g, int s) {
+    vector<bool> seen(g.size(), false);
+    queue<int> q;
+    q.push(s); seen[s] = true;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        cout << char('A' + u) << ' ';
+        for (auto [v, w] : g[u])
+            if (!seen[v]) { seen[v] = true; q.push(v); }
+    }
+    cout << '\n';
+}
+
+void dfs(const Graph& g, int u, vector<bool>& seen) {
+    seen[u] = true;
+    cout << char('A' + u) << ' ';
+    for (auto [v, w] : g[u])
+        if (!seen[v]) dfs(g, v, seen);
+}
+
+vector<int> dijkstra(const Graph& g, int s) {
+    vector<int> dist(g.size(), INT_MAX);
+    using P = pair<int,int>;                    // {հեռավորություն, գագաթ}
+    priority_queue<P, vector<P>, greater<P>> pq;
+    dist[s] = 0; pq.push({0, s});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d > dist[u]) continue;
+        for (auto [v, w] : g[u])
+            if (d + w < dist[v]) {
+                dist[v] = d + w;
+                pq.push({dist[v], v});
+            }
+    }
+    return dist;
+}
+
+int main() {
+    enum { A, B, C, D, E, F };
+    Graph g(6);
+    auto edge = [&](int u, int v, int w) {
+        g[u].push_back({v, w});
+        g[v].push_back({u, w});
+    };
+    edge(A,B,7); edge(A,C,1); edge(B,D,1); edge(C,E,2);
+    edge(D,E,1); edge(D,F,3); edge(E,F,6);
+
+    bfs(g, A);
+    vector<bool> seen(6, false);
+    dfs(g, A, seen); cout << '\n';
+    for (int d : dijkstra(g, A)) cout << d << ' ';
+    cout << '\n';
+}
+```
+
+Արդյունքը.
+
+```text
+A B C D E F 
+A B D E C F 
+0 5 1 4 3 7 
+```
+
+---
+
+## 4. Եզրակացություն
+
+Այս շաբաթ համեմատեցի ծրագրավորման չորս լեզու, ուսումնասիրեցի հինգ միկրոկոնտրոլեր և երեք գրաֆային ալգորիթմ։ Լեզուն և չիպը ընտրվում են ըստ խնդրի. կարևոր են արագությունը, հիշողությունը, կապի հնարավորությունները և մշակման հարմարությունը։ Ալգորիթմի ընտրությունը նույնպես կախված է խնդրից. նվազագույն եզրերով ուղու համար հարմար է BFS-ը, խորությամբ ուսումնասիրության համար՝ DFS-ը, իսկ ոչ բացասական կշիռներով կարճագույն ուղու համար՝ Dijkstra-ն։
