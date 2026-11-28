@@ -1,14 +1,12 @@
-# 📚 Weekly Assignments Dashboard
+# Weekly Assignments Dashboard
 
-Select a module below to explore the detailed documentation, code, and CAD models.
-
----
+Select a week below to explore its documentation, code, and CAD models.
 
 <style>
   .assignments-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
     margin-top: 1.5rem;
   }
 
@@ -16,7 +14,7 @@ Select a module below to explore the detailed documentation, code, and CAD model
     background: #18181b;
     border: 1px solid #27272a;
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -25,13 +23,13 @@ Select a module below to explore the detailed documentation, code, and CAD model
 
   .card-item:hover {
     transform: translateY(-4px);
-    border-color: #3f3f46;
+    border-color: #71717a;
   }
 
   .card-header {
-    font-size: 1.25rem;
-    font-weight: 700;
     color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
     margin-bottom: 0.5rem;
   }
 
@@ -52,7 +50,6 @@ Select a module below to explore the detailed documentation, code, and CAD model
   .card-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
     color: #ffffff !important;
     background: #27272a;
     padding: 0.5rem 1rem;
@@ -75,7 +72,7 @@ Select a module below to explore the detailed documentation, code, and CAD model
     <div>
       <div class="card-header">🛠️ Week 01</div>
       <div class="card-subtitle">Principles, Practices & Web Setup</div>
-      <div class="card-desc">Git, VS Code, MkDocs-Material, GitHub Pages setup and documentation workflow.</div>
+      <div class="card-desc">Git, VS Code, MkDocs Material, GitHub Pages, and documentation workflow.</div>
     </div>
     <a href="../week01/" class="card-link">Open Week 01 →</a>
   </div>
@@ -84,7 +81,7 @@ Select a module below to explore the detailed documentation, code, and CAD model
     <div>
       <div class="card-header">🧊 Week 02</div>
       <div class="card-subtitle">Computer-Aided Design (CAD)</div>
-      <div class="card-desc">2D & 3D Modeling with Fusion 360, raster and vector graphics workflows.</div>
+      <div class="card-desc">2D and 3D modeling, Fusion 360, raster graphics, and vector graphics.</div>
     </div>
     <a href="../week02/" class="card-link">Open Week 02 →</a>
   </div>
@@ -102,16 +99,16 @@ Select a module below to explore the detailed documentation, code, and CAD model
     <div>
       <div class="card-header">🔌 Week 04</div>
       <div class="card-subtitle">Electronics Production</div>
-      <div class="card-desc">PCB milling, surface-mount soldering (SMD), and testing techniques.</div>
+      <div class="card-desc">PCB milling, surface-mount soldering, and testing techniques.</div>
     </div>
     <a href="../week04/" class="card-link">Open Week 04 →</a>
   </div>
 
   <div class="card-item">
     <div>
-      <div class="card-header">🁢 Week 05</div>
+      <div class="card-header">🖨️ Week 05</div>
       <div class="card-subtitle">3D Scanning & Printing</div>
-      <div class="card-desc">Additive manufacturing capabilities, design rules, and 3D scanning.</div>
+      <div class="card-desc">Additive manufacturing, design rules, and 3D scanning.</div>
     </div>
     <a href="../week05/" class="card-link">Open Week 05 →</a>
   </div>
@@ -120,136 +117,135 @@ Select a module below to explore the detailed documentation, code, and CAD model
     <div>
       <div class="card-header">⚡ Week 06</div>
       <div class="card-subtitle">Embedded Programming</div>
-      <div class="card-desc">Microcontroller architecture, C/C++ firmware, and hardware programming.</div>
+      <div class="card-desc">Microcontrollers, C/C++ firmware, and hardware programming.</div>
     </div>
     <a href="../week06/" class="card-link">Open Week 06 →</a>
   </div>
 
-</div>
-<div class="card-item">
+  <div class="card-item">
     <div>
       <div class="card-header">⚙️ Week 07</div>
       <div class="card-subtitle">Computer-Controlled Machining</div>
-      <div class="card-desc">Մեծ ֆորմատի CNC ֆրեզերային հաստոցներով աշխատանք:</div>
+      <div class="card-desc">CNC machining, toolpaths, materials, and machine operation.</div>
     </div>
-    <a href="../week07/" class="card-link">Բացել Week 07 →</a>
+    <a href="../week07/" class="card-link">Open Week 07 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">📐 Week 08</div>
       <div class="card-subtitle">Electronics Design</div>
-      <div class="card-desc">Էլեկտրոնային սխեմաների նախագծում KiCAD-ով և PCB ռաուտինգ:</div>
+      <div class="card-desc">Circuit design and PCB layout using KiCad.</div>
     </div>
-    <a href="../week08/" class="card-link">Բացել Week 08 →</a>
+    <a href="../week08/" class="card-link">Open Week 08 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">👁️ Week 09</div>
       <div class="card-subtitle">Input Devices</div>
-      <div class="card-desc">Տվիչների (սենսորների) միացում և տվյալների ընթերցում:</div>
+      <div class="card-desc">Sensors and other devices that provide input to a project.</div>
     </div>
-    <a href="../week09/" class="card-link">Բացել Week 09 →</a>
+    <a href="../week09/" class="card-link">Open Week 09 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">💡 Week 10</div>
       <div class="card-subtitle">Output Devices</div>
-      <div class="card-desc">Կատարողական սարքերի (շարժիչներ, էկրաններ, LED) կառավարում:</div>
+      <div class="card-desc">Devices such as motors, displays, and LEDs that produce output.</div>
     </div>
-    <a href="../week10/" class="card-link">Բացել Week 10 →</a>
+    <a href="../week10/" class="card-link">Open Week 10 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">📱 Week 11</div>
       <div class="card-subtitle">Application & Interface Design</div>
-      <div class="card-desc">Օգտատիրոջ ինտերֆեյսերի և հավելվածների մշակում:</div>
+      <div class="card-desc">Designing applications and user interfaces for project interaction.</div>
     </div>
-    <a href="../week11/" class="card-link">Բացել Week 11 →</a>
+    <a href="../week11/" class="card-link">Open Week 11 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🌐 Week 12</div>
       <div class="card-subtitle">Networking & Communications</div>
-      <div class="card-desc">Սարքերի միջև անլար և լարային կապի ապահովում:</div>
+      <div class="card-desc">Connecting devices and sending data between them.</div>
     </div>
-    <a href="../week12/" class="card-link">Բացել Week 12 →</a>
+    <a href="../week12/" class="card-link">Open Week 12 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🧩 Week 13</div>
       <div class="card-subtitle">Molding & Casting</div>
-      <div class="card-desc">Կաղապարների պատրաստում և ձուլման տեխնոլոգիաներ:</div>
+      <div class="card-desc">Designing molds and making cast objects.</div>
     </div>
-    <a href="../week13/" class="card-link">Բացել Week 13 →</a>
+    <a href="../week13/" class="card-link">Open Week 13 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🤖 Week 14</div>
       <div class="card-subtitle">Mechanical Design & Machine Design</div>
-      <div class="card-desc">Մեխանիկական համակարգերի և ավտոմատացված հաստոցների ստեղծում:</div>
+      <div class="card-desc">Designing mechanical parts and machines.</div>
     </div>
-    <a href="../week14/" class="card-link">Բացել Week 14 →</a>
+    <a href="../week14/" class="card-link">Open Week 14 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🌱 Week 15</div>
       <div class="card-subtitle">Wildcard Week</div>
-      <div class="card-desc">Այլընտրանքային և հատուկ տեխնոլոգիաների փորձարկում:</div>
+      <div class="card-desc">Exploring a topic or making a project of your choice.</div>
     </div>
-    <a href="../week15/" class="card-link">Բացել Week 15 →</a>
+    <a href="../week15/" class="card-link">Open Week 15 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">📊 Week 16</div>
       <div class="card-subtitle">Applications & Implications</div>
-      <div class="card-desc">Ավարտական նախագծի ծրագրում և ազդեցության գնահատում:</div>
+      <div class="card-desc">Considering the uses and effects of your project.</div>
     </div>
-    <a href="../week16/" class="card-link">Բացել Week 16 →</a>
+    <a href="../week16/" class="card-link">Open Week 16 →</a>
   </div>
 
   <div class="card-item">
     <div>
-      <div class="card-header">🔐 Week 17</div>
+      <div class="card-header">🔒 Week 17</div>
       <div class="card-subtitle">Invention, Intellectual Property & Income</div>
-      <div class="card-desc">Մտավոր սեփականություն, լիցենզիաներ և բիզնես մոդելներ:</div>
+      <div class="card-desc">Inventions, intellectual property, licensing, and business models.</div>
     </div>
-    <a href="../week17/" class="card-link">Բացել Week 17 →</a>
+    <a href="../week17/" class="card-link">Open Week 17 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🎨 Week 18</div>
       <div class="card-subtitle">Project Development</div>
-      <div class="card-desc">Ավարտական նախագծի ակտիվ մշակում և հավաքում:</div>
+      <div class="card-desc">Developing and documenting your final project.</div>
     </div>
-    <a href="../week18/" class="card-link">Բացել Week 18 →</a>
+    <a href="../week18/" class="card-link">Open Week 18 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🏆 Week 19</div>
       <div class="card-subtitle">Project Presentation</div>
-      <div class="card-desc">Նախագծի վերջնական ներկայացում, տեսանյութ և պոստեր:</div>
+      <div class="card-desc">Preparing and presenting your final project.</div>
     </div>
-    <a href="../week19/" class="card-link">Բացել Week 19 →</a>
+    <a href="../week19/" class="card-link">Open Week 19 →</a>
   </div>
 
   <div class="card-item">
     <div>
       <div class="card-header">🎓 Week 20</div>
       <div class="card-subtitle">Final Graduation & Assessment</div>
-      <div class="card-desc">Վերջնական գնահատում և Fab Academy-ի ավարտական ամփոփում:</div>
+      <div class="card-desc">Final project assessment and Fab Academy graduation.</div>
     </div>
-    <a href="../week20/" class="card-link">Բացել Week 20 →</a>
+    <a href="../week20/" class="card-link">Open Week 20 →</a>
   </div>
 
 </div>
