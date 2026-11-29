@@ -42,7 +42,7 @@ nav:
   - Առաջադրանքներ: assignments/index.md
   - Ավարտական նախագիծ: projects/final-project.md
 
-  extra_javascript:
+extra_javascript:
   - javascripts/translate.js
 extra_css:
   - stylesheets/translate.css
