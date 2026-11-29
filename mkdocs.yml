@@ -41,3 +41,8 @@ nav:
   - Իմ մասին: about/index.md
   - Առաջադրանքներ: assignments/index.md
   - Ավարտական նախագիծ: projects/final-project.md
+
+  extra_javascript:
+  - javascripts/translate.js
+extra_css:
+  - stylesheets/translate.css
