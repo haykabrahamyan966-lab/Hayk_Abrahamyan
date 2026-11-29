@@ -1,278 +1,145 @@
+Հայկ Աբրահամյան-ՖաբԴպրոց
+title: Գլխավոր
+hide:
+  - navigation
+  - toc
+---
+
 <style>
-  /* Base styles for dark theme look */
-  .hero-card {
-    background: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 16px;
-    padding: 2.5rem;
-    margin-bottom: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    color: #f4f4f5;
-  }
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&display=swap');
 
-  .hero-content {
-    flex: 1;
-    min-width: 280px;
-  }
+.hx { --ink:#000; --card:#18181b; --line:#27272a; --mute:#a1a1aa;
+  font-family:'Noto Sans Armenian','Roboto',sans-serif; }
+.hx a { color:inherit; text-decoration:none; }
 
-  .badge {
-    display: inline-block;
-    background: #27272a;
-    color: #a1a1aa;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.25rem 0.75rem;
-    border-radius: 9999px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
+/* ---------- HERO: lazer-փորագրվող կետային ցանց ---------- */
+.hx .hero { position:relative; overflow:hidden; background:var(--card);
+  border-radius:20px; padding:4.5rem 3rem 3.5rem; color:#fff; min-height:480px; }
+.hx .hero canvas { position:absolute; inset:0; width:100%; height:100%; }
+.hx .hero > *:not(canvas) { position:relative; pointer-events:none; }
+.hx .hero .btns, .hx .hero .btns a { pointer-events:auto; }
+.hx .name { font-weight:800; font-size:clamp(2.6rem,7vw,5.6rem); line-height:1.05;
+  letter-spacing:-.02em; margin:0 0 1.5rem; color:#fff; }
+.hx .lead { max-width:34rem; font-size:1.05rem; line-height:1.8; color:var(--mute); margin:0 0 2.2rem; }
+.hx .btns { display:flex; gap:.8rem; flex-wrap:wrap; }
+.hx .btn { padding:.85rem 1.4rem; border-radius:10px; font-weight:600; font-size:.95rem;
+  background:#fff; color:#000; transition:transform .15s; }
+.hx .btn.alt { background:transparent; color:#fff; border:1px solid #3f3f46; }
+.hx .btn:hover { transform:translateY(-2px); }
 
-  .hero-title {
-    font-size: 2.8rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin: 0 0 1rem 0;
-    color: #ffffff;
-  }
+/* ---------- ՇԵՐՏԵՐ: 20 շաբաթ = 20 շերտ ---------- */
+.hx .layers { margin:3.5rem 0 1rem; }
+.hx .layers h2 { font-weight:800; font-size:1.7rem; color:var(--ink); margin:0 0 .4rem; }
+.hx .layers p { color:#52525b; margin:0 0 1.6rem; }
+.hx .stack { display:grid; grid-template-columns:repeat(20,1fr); gap:6px; align-items:end;
+  height:190px; background:var(--card); border-radius:16px; padding:1.2rem 1.2rem 0; }
+.hx .layer { position:relative; display:block; border-radius:4px 4px 0 0;
+  border:1px solid #3f3f46; border-bottom:0; background:transparent;
+  height:var(--h); transition:background .2s, transform .2s; }
+.hx .layer.done { background:#fff; border-color:#fff; }
+.hx .layer:hover { transform:scaleY(1.06); transform-origin:bottom; background:#d4d4d8; }
+.hx .layer span { position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  background:#fff; color:#000; font-size:.75rem; font-weight:600; padding:.2rem .5rem;
+  border-radius:6px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s; }
+.hx .layer:hover span { opacity:1; }
+.hx .legend { display:flex; gap:1.4rem; margin-top:.8rem; font-size:.85rem; color:#52525b; }
+.hx .legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:.4rem;
+  border:1px solid #71717a; vertical-align:-1px; }
+.hx .legend i.f { background:#18181b; border-color:#18181b; }
 
-  .hero-subtitle {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #e4e4e7;
-    margin-bottom: 0.75rem;
-  }
+/* ---------- ՍԿԶԲՈՒՆՔ ---------- */
+.hx .creed { display:grid; grid-template-columns:repeat(3,1fr); margin:3rem 0 1rem;
+  background:var(--card); border-radius:16px; color:#fff; overflow:hidden; }
+.hx .creed div { padding:2rem; border-left:1px solid var(--line); }
+.hx .creed div:first-child { border-left:0; }
+.hx .creed b { display:block; font-size:1.5rem; font-weight:800; margin-bottom:.5rem; }
+.hx .creed span { color:var(--mute); line-height:1.7; font-size:.95rem; }
 
-  .hero-text {
-    color: #a1a1aa;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-  }
+@media (max-width:768px) {
+  .hx .hero { padding:3rem 1.4rem 2.5rem; }
+  .hx .creed { grid-template-columns:1fr; }
+  .hx .creed div { border-left:0; border-top:1px solid var(--line); }
+  .hx .creed div:first-child { border-top:0; }
+  .hx .stack { gap:3px; padding:1rem .7rem 0; }
+}
+@media (prefers-reduced-motion:reduce) { .hx * { transition:none !important; } }
+</style>
 
-  .hero-buttons {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
+<div class="hx">
 
-  .btn-primary {
-    background: #ffffff;
-    color: #09090b !important;
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease;
-  }
+<section class="hero" id="hero">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <h1 class="name">Հայկ<br>Աբրահամյան</h1>
+  <p class="lead">Ես 16 տարեկան եմ, սովորում եմ Դիլիջանի Կենտրոնական դպրոցում։ Այս կայքում հավաքել եմ իմ շաբաթական աշխատանքները, փորձերը և նախագծերը՝ Fab Academy 2026։</p>
+  <div class="btns">
+    <a class="btn" href="assignments/">Դիտել առաջադրանքները</a>
+    <a class="btn alt" href="about/">Իմ մասին</a>
+  </div>
+</section>
 
-  .btn-primary:hover {
-    background: #e4e4e7;
-  }
+<section class="layers">
+  <h2>20 շաբաթ՝ 20 շերտ</h2>
+  <p>Ինչպես 3D տպիչը, ես էլ ամեն շաբաթ մի նոր շերտ եմ ավելացնում։ Սեղմիր շերտի վրա՝ շաբաթը բացելու համար։</p>
+  <div class="stack" id="stack"></div>
+  <div class="legend"><span><i class="f"></i>արված է</span><span><i></i>առջևում է</span></div>
+</section>
 
-  .btn-secondary {
-    background: #27272a;
-    color: #f4f4f5 !important;
-    padding: 0.6rem 1.2rem;
-    border-radius: 8px;
-    font-weight: 600;
-    text-decoration: none !important;
-    transition: all 0.2s ease;
-  }
+<section class="creed">
+  <div><b>Փորձել</b><span>Նոր գաղափարներ և տեխնոլոգիաներ։</span></div>
+  <div><b>Ստեղծել</b><span>Գաղափարները դարձնել իրական նախագծեր։</span></div>
+  <div><b>Սովորել</b><span>Ամեն աշխատանքից վերցնել նոր փորձ, այդ թվում՝ սխալներից։</span></div>
+</section>
 
-  .btn-secondary:hover {
-    background: #3f3f46;
-  }
+</div>
 
-  .hero-avatar-container {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 220px;
-    height: 220px;
-  }
+<script>
+(function () {
+  /* ====== ՓՈԽԻՐ ՍԱ ====== */
+  var DONE = 4;     // քանի շաբաթ է արդեն արված
+  var TOTAL = 20;
+  /* ======================= */
 
-  .avatar-circle {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #27272a 0%, #09090b 100%);
-    border: 2px solid #3f3f46;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 3rem;
-    font-weight: 800;
-    color: #ffffff;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-  }
-
-  .tag-top {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: #27272a;
-    color: #d4d4d8;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-    border: 1px solid #3f3f46;
-  }
-
-  .tag-bottom {
-    position: absolute;
-    bottom: 10px;
-    left: -10px;
-    background: #27272a;
-    color: #d4d4d8;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-    border: 1px solid #3f3f46;
-  }
-
-  /* Split layout section */
-  .grid-2col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .grid-2col {
-      grid-template-columns: 1fr;
+  var stack = document.getElementById('stack');
+  if (stack) {
+    stack.innerHTML = '';
+    for (var i = 1; i <= TOTAL; i++) {
+      var n = String(i).padStart(2, '0');
+      var a = document.createElement('a');
+      a.className = 'layer' + (i <= DONE ? ' done' : '');
+      a.href = 'assignments/week' + n + '/';
+      a.style.setProperty('--h', (30 + (i / TOTAL) * 65) + '%');
+      a.innerHTML = '<span>Շաբաթ ' + i + '</span>';
+      stack.appendChild(a);
     }
   }
 
-  .info-box {
-    background: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 12px;
-    padding: 1.5rem;
-    color: #a1a1aa;
-    line-height: 1.6;
+  var c = document.getElementById('grid');
+  if (!c) return;
+  var hero = document.getElementById('hero'), ctx = c.getContext('2d');
+  var mx = -999, my = -999, W, H, dpr = window.devicePixelRatio || 1, GAP = 26;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function size() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
   }
-
-  .steps-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    for (var x = GAP / 2; x < W; x += GAP) {
+      for (var y = GAP / 2; y < H; y += GAP) {
+        var d = Math.hypot(x - mx, y - my), t = Math.max(0, 1 - d / 160);
+        ctx.fillStyle = 'rgba(255,255,255,' + (0.09 + t * 0.85) + ')';
+        ctx.beginPath(); ctx.arc(x, y, 1.2 + t * 2.2, 0, 6.283); ctx.fill();
+      }
+    }
   }
-
-  .step-card {
-    background: #18181b;
-    border: 1px solid #27272a;
-    border-radius: 12px;
-    padding: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .step-num {
-    background: #27272a;
-    color: #ffffff;
-    font-weight: 700;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .step-title {
-    color: #ffffff;
-    font-weight: 700;
-    margin-bottom: 0.1rem;
-  }
-
-  .step-desc {
-    color: #a1a1aa;
-    font-size: 0.85rem;
-  }
-
-  .section-label {
-    color: #a1a1aa;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  .section-heading {
-    font-size: 2rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin-top: 0;
-  }
-</style>
-
-<!-- Hero Banner Section -->
-<div class="hero-card">
-  <div class="hero-content">
-    <span class="badge">• Fab Academy • Պորտֆոլիո</span>
-    <h1 class="hero-title">Ես Հայկն եմ:</h1>
-    <div class="hero-subtitle">Բարի գալուստ իմ Ֆաբ-Դպրոց ճանապարհորդություն:</div>
-    <p class="hero-text">
-      Ես 16 տարեկան եմ, սովորում եմ Դիլիջանի Կենտրոնական դպրոցում: Այստեղ հավաքված են իմ շաբաթական աշխատանքները, փորձերը, նախագծերը և սովորած տեխնոլոգիաները:
-    </p>
-    <div class="hero-buttons">
-      <a href="assignments/" class="btn-primary">Դիտել առաջադրանքները →</a>
-      <a href="about/" class="btn-secondary">Իմ մասին</a>
-    </div>
-  </div>
-  <div class="hero-avatar-container">
-    <div class="tag-top">20 WEEKS</div>
-    <div class="avatar-circle">H</div>
-    <div class="tag-bottom">DIGITAL MAKER</div>
-  </div>
-</div>
-
-<!-- Section 2: Journey & Steps -->
-<h1 class="section-heading" style="margin-top: 2rem;">Իմ Ֆաբ—Դպրոցի ճանապարհորդությունը</h1>
-
-<div class="grid-2col">
-  <div class="info-box">
-    <p><strong>Ես սովորում եմ՝ փորձելով, ստեղծելով և սխալներից սովորելով:</strong></p>
-    <p>Այս կայքը իմ աշխատանքի թվային պորտֆոլիոն է:</p>
-    <p>Յուրաքանչյուր շաբաթ այստեղ ավելացնում եմ նոր աշխատանքներ, փորձեր, նկարներ, կոդ և նախագծերի արդյունքներ:</p>
-  </div>
-  
-  <div class="steps-container">
-    <div class="step-card">
-      <div class="step-num">01</div>
-      <div>
-        <div class="step-title">Փորձել</div>
-        <div class="step-desc">Նոր գաղափարներ և տեխնոլոգիաներ:</div>
-      </div>
-    </div>
-    <div class="step-card">
-      <div class="step-num">02</div>
-      <div>
-        <div class="step-title">Ստեղծել</div>
-        <div class="step-desc">Գաղափարները դարձնել իրական նախագծեր:</div>
-      </div>
-    </div>
-    <div class="step-card">
-      <div class="step-num">03</div>
-      <div>
-        <div class="step-title">Սովորել</div>
-        <div class="step-desc">Ամեն աշխատանքից վերցնել նոր փորձ:</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top;
+    if (!still) requestAnimationFrame(draw);
+  });
+  hero.addEventListener('pointerleave', function () { mx = my = -999; draw(); });
+  window.addEventListener('resize', size);
+  size();
+})();
+</script>
